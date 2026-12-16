@@ -4,13 +4,13 @@ Experimental DNS filtering app for Android phones and Android TV (including Onn 
 
 ## Download
 
-**[Download StreamShield v0.2 (APK ZIP)](https://github.com/benjaminbencsik/StreamShield/actions/runs/49841326663/artifacts/17019897754)**
+**[Download StreamShield from Releases](https://github.com/benjaminbencsik/StreamShield/releases)**
 
-GitHub sign-in is required. For newer builds or if the download expires, visit [GitHub Actions](https://github.com/benjaminbencsik/StreamShield/actions), open a successful build, and download the APK artifact.
+Download the `.apk` under Assets when the release is published. Alternatively, signed-in GitHub users can open [the successful build](https://github.com/benjaminbencsik/StreamShield/actions/runs/49841326663) and download the ZIP under Artifacts.
 
 ## Install and use
 
-1. Extract the ZIP and install `app-debug.apk`. Allow installation from your chosen source if Android prompts you.
+1. Install the downloaded APK (extract it first if using the Actions ZIP). Allow installation from your chosen source if Android prompts you.
 2. Open StreamShield and select Netflix, Hulu or Peacock.
 3. Leave **Monitoring only** enabled initially.
 4. Select **Start streaming filter** and approve the Android VPN prompt.
