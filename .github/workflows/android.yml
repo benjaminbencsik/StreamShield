@@ -2,6 +2,8 @@ name: Build Android APK
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - README.md
   workflow_dispatch:
 permissions:
   contents: write
@@ -29,13 +31,13 @@ jobs:
         run: gradle --no-daemon :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: StreamShield-v0.2-debug
+          name: StreamShield-v0.3-debug
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
       - name: Publish downloadable APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk StreamShield-v0.2.apk
-          gh release view v0.2 >/dev/null 2>&1 || gh release create v0.2 --title "StreamShield v0.2" --notes "Experimental Android DNS filter; video ad removal unverified."
-          gh release upload v0.2 StreamShield-v0.2.apk --clobber
+          cp app/build/outputs/apk/debug/app-debug.apk StreamShield-v0.3.apk
+          gh release view v0.3 >/dev/null 2>&1 || gh release create v0.3 --title "StreamShield v0.3" --notes "Experimental Android DNS filter; video ad removal unverified."
+          gh release upload v0.3 StreamShield-v0.3.apk --clobber
