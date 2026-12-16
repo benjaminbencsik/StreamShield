@@ -1,4 +1,39 @@
-# StreamShield 0.2
-Experimental Android / Android TV DNS monitor and manual domain filter for Netflix, Hulu and Peacock. No verified advertising signatures. Monitoring only is enabled by default. Logs are in-memory; DNS requests go unencrypted to Cloudflare 1.1.1.1. Only IPv4 UDP DNS to the virtual resolver is intercepted; encrypted DNS, TCP DNS and other traffic are not filtered. No DRM or TLS modification. Select one service at a time to attribute requests. Stop and restart after changing selections. Remove rules if playback breaks.
+# StreamShield
 
-Build: JDK 17, Android SDK 35, Gradle 8.9. Run `gradle :app:assembleDebug` or download the APK from GitHub Actions artifacts when available. Device testing and ad removal remain unverified.
+Experimental DNS filtering app for Android phones and Android TV (including Onn 4K).
+
+## Download
+
+**[Download StreamShield v0.2 (APK ZIP)](https://github.com/benjaminbencsik/StreamShield/actions/runs/49841326663/artifacts/17019897754)**
+
+GitHub sign-in is required. For newer builds or if the download expires, visit [GitHub Actions](https://github.com/benjaminbencsik/StreamShield/actions), open a successful build, and download the APK artifact.
+
+## Install and use
+
+1. Extract the ZIP and install `app-debug.apk`. Allow installation from your chosen source if Android prompts you.
+2. Open StreamShield and select Netflix, Hulu or Peacock.
+3. Leave **Monitoring only** enabled initially.
+4. Select **Start streaming filter** and approve the Android VPN prompt.
+5. Open your streaming app and watch the DNS traffic log.
+6. To test blocking, enter domains (one per line), disable monitoring only, and save. Stop and restart the filter after changing service selections. Remove rules or stop the filter if playback breaks.
+
+## What works
+
+- Netflix, Hulu and Peacock app selection
+- Local VPN, DNS monitoring and manual domain blocking
+- Android 8.0+ and Android TV launcher support
+- No root required
+
+## Limitations
+
+This is a test build, not a proven video ad blocker. No verified ad blocklists are included. Server-side ads and encrypted DNS may bypass filtering. Only IPv4 UDP DNS to the virtual resolver is intercepted. DNS requests are sent unencrypted to Cloudflare (1.1.1.1); traffic logs are stored in memory. Device compatibility and ad removal have not been verified.
+
+## Build from source
+
+Use JDK 17, Android SDK 35 and Gradle 8.9:
+
+```sh
+gradle :app:assembleDebug
+```
+
+APK output: `app/build/outputs/apk/debug/app-debug.apk`. GitHub Actions also builds APKs on pushes to `main`.
