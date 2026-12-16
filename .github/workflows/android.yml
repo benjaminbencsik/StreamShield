@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -32,3 +32,10 @@ jobs:
           name: StreamShield-v0.2-debug
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+      - name: Publish downloadable APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk StreamShield-v0.2.apk
+          gh release view v0.2 >/dev/null 2>&1 || gh release create v0.2 --title "StreamShield v0.2" --notes "Experimental Android DNS filter; video ad removal unverified."
+          gh release upload v0.2 StreamShield-v0.2.apk --clobber
